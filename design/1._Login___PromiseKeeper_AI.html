@@ -1,0 +1,264 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — PromiseKeeper AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="231b8d860443e3fc===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface-base': '#050706',
+        'surface-secondary': '#0C110E',
+        'surface-card': '#111A14',
+        'surface-glass': '#14221A',
+        'surface-hover': '#18291F',
+        'primary': '#00E676',
+        'on-primary': '#050706',
+        'primary-container': '#003918',
+        'on-primary-container': '#8DE6B5',
+        'secondary': '#20C878',
+        'on-secondary': '#050706',
+        'soft-green': '#8DE6B5',
+        'on-soft-green': '#050706',
+        'on-surface': '#FFFFFF',
+        'on-surface-muted': '#A5AEA8',
+        'on-surface-dim': '#737874',
+        'border-subtle': '#1A3324',
+        'border-strong': '#254B35',
+        'success': '#00E676',
+        'on-success': '#050706',
+        'success-container': '#003918',
+        'on-success-container': '#62FF96',
+        'warning': '#FFB95F',
+        'on-warning': '#2A1700',
+        'warning-container': '#472A00',
+        'on-warning-container': '#FFDDB8',
+        'danger': '#FF5451',
+        'on-danger': '#410004',
+        'danger-container': '#68000A',
+        'on-danger-container': '#FFDAD7',
+        'neutral-status': '#8D928D',
+        'on-neutral-status': '#050706',
+        'neutral-container': '#2C322E',
+        'on-neutral-container': '#DFE4DE',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Schibsted Grotesk"', 'sans-serif'],
+        'headline': ['"Schibsted Grotesk"', 'sans-serif'],
+        'title': ['"Recursive"', 'sans-serif'],
+        'body': ['"Recursive"', 'sans-serif'],
+        'label': ['"Recursive"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Recursive:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface-base text-on-surface font-body antialiased">
+  <div class="min-h-screen grid grid-cols-1 lg:grid-cols-12">
+    <!-- Left Brand & Hindsight Memory Visual Panel -->
+    <section class="lg:col-span-7 bg-surface-secondary border-b lg:border-b-0 lg:border-r border-border-subtle p-6 sm:p-10 lg:p-14 flex flex-col justify-between relative overflow-hidden">
+      <div class="flex items-center justify-between gap-4 relative z-10">
+        <a href="../main-dashboard/MainDashboard.html" class="inline-flex items-center gap-3">
+          <div class="w-10 h-10 rounded-md bg-primary-container border border-border-strong flex items-center justify-center">
+            <svg class="w-5 h-5 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 2L4 6v6c0 5.5 3.4 10.3 8 12 4.6-1.7 8-6.5 8-12V6l-8-4z"></path>
+              <path d="M9 12l2 2 4-4"></path>
+            </svg>
+          </div>
+          <div>
+            <span class="font-headline text-headline-md text-on-surface block leading-none" data-design-text-token="headline-md">PromiseKeeper AI</span>
+            <span class="font-label text-label-sm text-soft-green" data-design-text-token="label-sm">Hindsight Operations Intelligence</span>
+          </div>
+        </a>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-card border border-border-subtle font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">
+          <span class="w-2 h-2 rounded-full bg-primary"></span>
+          Synthetic Demo Environment
+        </span>
+      </div>
+
+      <div class="my-10 lg:my-0 flex flex-col gap-6 max-w-xl relative z-10">
+        <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-primary-container/60 border border-border-strong">
+          <span class="material-symbols-outlined text-primary text-[16px]" aria-hidden="true">neurology</span>
+          <span class="font-label text-label-sm text-on-primary-container" data-design-text-token="label-sm">Every Promise Remembered. Every Resolution Learned.</span>
+        </div>
+
+        <h1 class="font-headline text-display-lg-mobile lg:text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+          Never Let a Customer Promise Be Forgotten.
+        </h1>
+
+        <p class="font-body text-body-md text-on-surface-muted text-pretty max-w-prose" data-design-text-token="body-md">
+          PromiseKeeper AI pairs autonomous support agents with Hindsight memory to recall full customer histories, verify every refund and delivery commitment against live records, and surface recurring operational bottlenecks.
+        </p>
+
+        <!-- Abstract Connected Customer Memories Visual (Clean Geometric SVG) -->
+        <div class="mt-2 bg-surface-card/80 border border-border-subtle rounded-lg p-5">
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-label text-label-sm text-on-surface-muted uppercase" data-design-text-token="label-sm">Hindsight Memory Graph — Live Topology</span>
+            <span class="font-mono text-mono-sm text-soft-green tabular-nums" data-design-text-token="mono-sm">Retain · Recall · Reflect</span>
+          </div>
+          <svg viewBox="0 0 560 150" class="w-full h-32" role="img" aria-label="Abstract connected customer memory nodes">
+            <defs>
+              <linearGradient id="pkLineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#00E676" stop-opacity="0.25"></stop>
+                <stop offset="50%" stop-color="#20C878" stop-opacity="0.65"></stop>
+                <stop offset="100%" stop-color="#8DE6B5" stop-opacity="0.25"></stop>
+              </linearGradient>
+            </defs>
+            <!-- Connection paths -->
+            <path d="M56 75 C120 25, 160 25, 220 55" stroke="url(#pkLineGrad)" stroke-width="1.5" fill="none"></path>
+            <path d="M56 75 C120 120, 160 120, 220 95" stroke="url(#pkLineGrad)" stroke-width="1.5" fill="none"></path>
+            <path d="M220 55 C280 55, 310 75, 360 75" stroke="url(#pkLineGrad)" stroke-width="1.5" fill="none"></path>
+            <path d="M220 95 C280 95, 310 75, 360 75" stroke="url(#pkLineGrad)" stroke-width="1.5" fill="none"></path>
+            <path d="M360 75 C415 45, 445 45, 504 45" stroke="url(#pkLineGrad)" stroke-width="1.5" fill="none"></path>
+            <path d="M360 75 C415 105, 445 105, 504 105" stroke="url(#pkLineGrad)" stroke-width="1.5" fill="none"></path>
+
+            <!-- Nodes -->
+            <circle cx="56" cy="75" r="8" fill="#111A14" stroke="#00E676" stroke-width="2"></circle>
+            <circle cx="220" cy="55" r="7" fill="#111A14" stroke="#20C878" stroke-width="2"></circle>
+            <circle cx="220" cy="95" r="7" fill="#111A14" stroke="#20C878" stroke-width="2"></circle>
+            <circle cx="360" cy="75" r="10" fill="#003918" stroke="#00E676" stroke-width="2"></circle>
+            <circle cx="504" cy="45" r="7" fill="#111A14" stroke="#8DE6B5" stroke-width="2"></circle>
+            <circle cx="504" cy="105" r="7" fill="#111A14" stroke="#8DE6B5" stroke-width="2"></circle>
+
+            <!-- Labels -->
+            <text x="56" y="103" text-anchor="middle" fill="#A5AEA8" font-family="Source Code Pro, monospace" font-size="10">Complaint</text>
+            <text x="220" y="37" text-anchor="middle" fill="#A5AEA8" font-family="Source Code Pro, monospace" font-size="10">Promise Made</text>
+            <text x="220" y="122" text-anchor="middle" fill="#A5AEA8" font-family="Source Code Pro, monospace" font-size="10">Order Record</text>
+            <text x="360" y="104" text-anchor="middle" fill="#8DE6B5" font-family="Source Code Pro, monospace" font-size="10">Hindsight Recall</text>
+            <text x="504" y="28" text-anchor="middle" fill="#A5AEA8" font-family="Source Code Pro, monospace" font-size="10">Verified</text>
+            <text x="504" y="132" text-anchor="middle" fill="#A5AEA8" font-family="Source Code Pro, monospace" font-size="10">Learned</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-border-subtle relative z-10">
+        <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Enterprise Support &amp; Commitment Verification</span>
+        <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">v2.4 · SOC2 Type II Ready</span>
+      </div>
+    </section>
+
+    <!-- Right Sign-In Form Panel -->
+    <main class="lg:col-span-5 bg-surface-base p-6 sm:p-10 lg:p-14 flex items-center justify-center">
+      <div class="w-full max-w-md bg-surface-glass/75 backdrop-blur-md border border-border-strong rounded-lg p-6 sm:p-8 flex flex-col gap-6">
+        <header class="flex flex-col gap-1.5">
+          <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Sign in to workspace</h2>
+          <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+            Access support operations, commitment tracking, and Hindsight memory.
+          </p>
+        </header>
+
+        <form id="login-form" class="flex flex-col gap-4" onsubmit="event.preventDefault();">
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Work email</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-on-surface-muted text-[18px] absolute left-3 pointer-events-none" aria-hidden="true">mail</span>
+              <input id="email-input" type="email" required value="ananya.rao@velocecommerce.io" placeholder="manager@company.com" inputmode="email" class="w-full pl-10 pr-3.5 py-2.5 rounded bg-surface-secondary border border-border-subtle text-on-surface placeholder-on-surface-dim font-body text-body-md focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:ring-1 focus:ring-primary transition-colors duration-state-change">
+            </div>
+          </label>
+
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Password</span>
+              <button type="button" onclick="document.getElementById(&#39;reset-toast&#39;).hidden = false;" class="font-label text-label-sm text-soft-green hover:text-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-sm">Forgot password?</span>
+              </button>
+            </div>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-on-surface-muted text-[18px] absolute left-3 pointer-events-none" aria-hidden="true">lock</span>
+              <input id="password-input" type="password" required value="demo-enterprise-pass" autocomplete="current-password" placeholder="Enter your password" class="w-full pl-10 pr-3.5 py-2.5 rounded bg-surface-secondary border border-border-subtle text-on-surface placeholder-on-surface-dim font-body text-body-md focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:ring-1 focus:ring-primary transition-colors duration-state-change">
+            </div>
+          </label>
+
+          <div class="flex items-center justify-between pt-1">
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" checked class="w-4 h-4 rounded bg-surface-secondary border-border-strong text-primary focus:ring-primary">
+              <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Remember me for 14 days</span>
+            </label>
+          </div>
+
+          <a href="../main-dashboard/MainDashboard.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 transition-colors duration-state-change mt-2">
+            <span data-design-text-token="label-lg">Sign in</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </form>
+
+        <div class="relative flex items-center py-1">
+          <div class="flex-grow border-t border-border-subtle"></div>
+          <span class="flex-shrink mx-3 font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Or explore synthetic demo</span>
+          <div class="flex-grow border-t border-border-subtle"></div>
+        </div>
+
+        <a href="../main-dashboard/MainDashboard.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-surface-card text-on-surface border border-border-strong font-label text-label-lg hover:bg-surface-hover hover:border-primary/40 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">play_circle</span>
+          <span data-design-text-token="label-lg">Launch Demo Access (Support Manager)</span>
+        </a>
+
+        <div id="reset-toast" hidden class="p-3 rounded bg-primary-container/70 border border-border-strong flex items-center justify-between gap-2">
+          <span class="font-body text-body-sm text-on-primary-container" data-design-text-token="body-sm">Demo mode: password reset is disabled for synthetic accounts.</span>
+          <button type="button" onclick="document.getElementById(&#39;reset-toast&#39;).hidden = true;" class="text-on-primary-container hover:text-on-surface" aria-label="Dismiss">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>

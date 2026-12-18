@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@theme {
+  --color-surface-base: #050706;
+  --color-surface-secondary: #0C110E;
+  --color-surface-card: #111A14;
+  --color-surface-glass: #14221A;
+  --color-surface-hover: #18291F;
+
+  --color-primary: #00E676;
+  --color-on-primary: #050706;
+  --color-primary-container: #003918;
+  --color-on-primary-container: #8DE6B5;
+
+  --color-secondary: #20C878;
+  --color-on-secondary: #050706;
+  --color-soft-green: #8DE6B5;
+  --color-on-soft-green: #050706;
+
+  --color-on-surface: #FFFFFF;
+  --color-on-surface-muted: #A5AEA8;
+  --color-on-surface-dim: #737874;
+
+  --color-border-subtle: #1A3324;
+  --color-border-strong: #254B35;
+
+  --color-success: #00E676;
+  --color-on-success: #050706;
+  --color-success-container: #003918;
+  --color-on-success-container: #62FF96;
+
+  --color-warning: #FFB95F;
+  --color-on-warning: #2A1700;
+  --color-warning-container: #472A00;
+  --color-on-warning-container: #FFDDB8;
+
+  --color-danger: #FF5451;
+  --color-on-danger: #410004;
+  --color-danger-container: #68000A;
+  --color-on-danger-container: #FFDAD7;
+
+  --color-neutral-status: #8D928D;
+  --color-on-neutral-status: #050706;
+  --color-neutral-container: #2C322E;
+  --color-on-neutral-container: #DFE4DE;
+
+  --radius-sm: 6px;
+  --radius-DEFAULT: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  --font-display: "Schibsted Grotesk", sans-serif;
+  --font-headline: "Schibsted Grotesk", sans-serif;
+  --font-title: "Recursive", sans-serif;
+  --font-body: "Recursive", sans-serif;
+  --font-label: "Recursive", sans-serif;
+  --font-mono: "Source Code Pro", monospace;
+
+  --text-display-lg: 36px;
+  --text-display-lg--line-height: 42px;
+  --text-display-lg--letter-spacing: -0.5px;
+
+  --text-display-lg-mobile: 28px;
+  --text-display-lg-mobile--line-height: 34px;
+  --text-display-lg-mobile--letter-spacing: -0.25px;
+
+  --text-headline-lg: 24px;
+  --text-headline-lg--line-height: 32px;
+  --text-headline-lg--letter-spacing: -0.25px;
+
+  --text-headline-md: 18px;
+  --text-headline-md--line-height: 24px;
+  --text-headline-md--letter-spacing: -0.1px;
+
+  --text-title-md: 15px;
+  --text-title-md--line-height: 22px;
+
+  --text-body-md: 14px;
+  --text-body-md--line-height: 21px;
+
+  --text-body-sm: 13px;
+  --text-body-sm--line-height: 19px;
+
+  --text-label-lg: 13px;
+  --text-label-lg--line-height: 18px;
+  --text-label-lg--letter-spacing: 0.1px;
+
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--letter-spacing: 0.25px;
+
+  --text-mono-sm: 12px;
+  --text-mono-sm--line-height: 16px;
+
+  --transition-duration-state-change: 120ms;
+  --transition-duration-surface-enter: 200ms;
+  --transition-duration-surface-exit: 150ms;
+}
+
+@utility rounded {
+  border-radius: 8px;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+}
+
+/* Custom subtle dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #050706;
+}
+::-webkit-scrollbar-thumb {
+  background: #1A3324;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #254B35;
+}
